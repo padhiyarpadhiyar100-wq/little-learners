@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Learners | Kids Learning World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #7965D8;
+    --pink: #FF9FB2;
+    --yellow: #FFD978;
+    --green: #9BD9B0;
+    --blue: #A6D8F5;
+    --dark: #37364F;
+    --cream: #FFFDF8;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px #3333330c;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+.logo span {
+    color: #FF9D72;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: var(--purple);
+    color: white;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: linear-gradient(120deg, #F0ECFF, #FFF0E9);
+    min-height: 440px;
+}
+
+.hero-content {
+    max-width: 580px;
+    animation: slideUp 1s ease;
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    color: var(--purple);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #77758B;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--purple);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 7px 15px #7965D840;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    background: #6550C4;
+}
+
+.hero-image {
+    font-size: clamp(110px, 18vw, 200px);
+    animation: float 3s infinite ease-in-out;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    0% { transform: scale(.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* SECTION */
+
+.section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #88869A;
+    font-weight: 700;
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    display: flex;
+    background: white;
+    padding: 8px;
+    border-radius: 40px;
+    box-shadow: 0 5px 25px #33333310;
+    border: 1px solid #eee;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    min-width: 0;
+}
+
+.search-box button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+/* CATEGORY BUTTONS */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.category-btn {
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: 2px solid #EAE7F5;
+    background: white;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #F0EEF5;
+    box-shadow: 0 5px 20px #33333308;
+    transition: .3s;
+    animation: pop .4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #7965D825;
+}
+
+.card-emoji {
+    font-size: 65px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #9290A1;
+    margin-bottom: 14px;
+}
+
+.sound-btn {
+    background: #F0ECFF;
+    border: none;
+    color: var(--purple);
+    padding: 9px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.sound-btn:hover {
+    background: var(--purple);
+    color: white;
+}
+
+/* ALPHABET */
+
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 12px;
+}
+
+.letter {
+    height: 75px;
+    border-radius: 18px;
+    border: none;
+    font-family: 'Fredoka';
+    font-size: 32px;
+    font-weight: 700;
+    color: #514B69;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.letter:nth-child(4n+1) { background: #FFE4E8; }
+.letter:nth-child(4n+2) { background: #E4E0FF; }
+.letter:nth-child(4n+3) { background: #E0F5E8; }
+.letter:nth-child(4n+4) { background: #FFF0CD; }
+
+.letter:hover {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.letter-info {
+    margin-top: 25px;
+    background: #F0ECFF;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    display: none;
+}
+
+.letter-info.show {
+    display: block;
+    animation: pop .3s;
+}
+
+.letter-info h3 {
+    font-size: 28px;
+    color: var(--purple);
+}
+
+.letter-info p {
+    font-size: 19px;
+    margin-top: 8px;
+}
+
+/* FUN FACT */
+
+.fun-section {
+    background: #FFF3D9;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.fun-section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.fun-section p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.fun-btn {
+    padding: 13px 25px;
+    background: #F2AD43;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#funFact {
+    font-weight: 800;
+    color: #9B6721;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #37364F;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: #FFD978;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #D4D1E2;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        box-shadow: 0 10px 15px #00000010;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .section {
+        padding: 50px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .card {
+        padding: 20px 8px;
+    }
+
+    .card-emoji {
+        font-size: 50px;
+    }
+}
+
+@media(max-width: 360px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <div class="logo">🌈 Little<span>Learners</span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#alphabet" onclick="closeMenu()">Alphabet</a>
+        <a href="#dictionary" onclick="closeMenu()">Dictionary</a>
+        <a href="#fun" onclick="closeMenu()">Fun Zone</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="tag">✨ Welcome Little Stars!</span>
+
+        <h1>
+            Let's Learn &<br>
+            <span>Grow Together!</span>
+        </h1>
+
+        <p>
+            A happy learning world for little kids.
+            Explore alphabets, fruits, animals, colours
+            and much more with fun and excitement!
+        </p>
+
+        <a href="#alphabet" class="primary-btn">
+            Start Learning 🚀
+        </a>
+    </div>
+
+    <div class="hero-image">🧸📚</div>
+
+</section>
+
+<!-- ALPHABET -->
+
+<section class="section" id="alphabet">
+
+    <div class="section-heading">
+        <h2>🔤 Learn A to Z</h2>
+        <p>Click any letter and learn a new word!</p>
+    </div>
+
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+
+    <div class="letter-info" id="letterInfo">
+        <h3 id="letterTitle"></h3>
+        <p id="letterWord"></p>
+        <button class="sound-btn" onclick="speak(currentWord)">
+            🔊 Listen
+        </button>
+    </div>
+
+</section>
+
+<!-- DICTIONARY -->
+
+<section class="section" id="dictionary">
+
+    <div class="section-heading">
+        <h2>📖 My Little Dictionary</h2>
+        <p>Discover the wonderful world around you!</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search fruits, animals, birds...">
+
+        <button onclick="searchItems()">Search 🔍</button>
+    </div>
+
+    <div class="categories">
+        <button class="category-btn active"
+        onclick="showCategory('fruits',this)">🍎 Fruits</button>
+
+        <button class="category-btn"
+        onclick="showCategory('animals',this)">🦁 Animals</button>
+
+        <button class="category-btn"
+        onclick="showCategory('birds',this)">🐦 Birds</button>
+
+        <button class="category-btn"
+        onclick="showCategory('colours',this)">🎨 Colours</button>
+
+        <button class="category-btn"
+        onclick="showCategory('shapes',this)">🔷 Shapes</button>
+
+        <button class="category-btn"
+        onclick="showCategory('numbers',this)">🔢 Numbers</button>
+
+        <button class="category-btn"
+        onclick="showCategory('body',this)">🧒 Body Parts</button>
+    </div>
+
+    <div class="cards" id="cardsContainer"></div>
+
+</section>
+
+<!-- FUN ZONE -->
+
+<section class="fun-section" id="fun">
+
+    <h2>🎉 Little Fun Zone</h2>
+
+    <p>Learning is more fun when we play!</p>
+
+    <button class="fun-btn" onclick="newFact()">
+        Show Me Something Fun ✨
+    </button>
+
+    <div id="funFact">
+        Click the button to discover something amazing!
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>🌈 Little Learners</h2>
+    <p>Learn • Play • Explore • Grow</p>
+    <p style="margin-top:15px">
+        Made with ❤️ for little learners.
+    </p>
+    <p style="margin-top:10px;font-size:12px">
+        © 2026 Little Learners. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+// ALPHABET DATA
+
+const alphabet = [
+["A","Apple 🍎"],["B","Ball ⚽"],
+["C","Cat 🐱"],["D","Dog 🐶"],
+["E","Elephant 🐘"],["F","Fish 🐟"],
+["G","Grapes 🍇"],["H","Hen 🐔"],
+["I","Ice Cream 🍦"],["J","Jug 🏺"],
+["K","Kite 🪁"],["L","Lion 🦁"],
+["M","Mango 🥭"],["N","Nest 🪺"],
+["O","Orange 🍊"],["P","Parrot 🦜"],
+["Q","Queen 👑"],["R","Rabbit 🐰"],
+["S","Sun ☀️"],["T","Tiger 🐯"],
+["U","Umbrella ☂️"],["V","Van 🚐"],
+["W","Watch ⌚"],["X","Xylophone 🎼"],
+["Y","Yak 🦬"],["Z","Zebra 🦓"]
+];
+
+let currentWord = "";
+
+// GENERATE LETTERS
+
+const alphabetGrid = document.getElementById("alphabetGrid");
+
+alphabet.forEach(item => {
+
+    const button = document.createElement("button");
+
+    button.className = "letter";
+    button.textContent = item[0];
+
+    button.onclick = () => {
+
+        currentWord = item[1].split(" ")[0];
+
+        document.getElementById("letterTitle").textContent =
+        item[0] + " is for " + item[1];
+
+        document.getElementById("letterWord").textContent =
+        "Let's learn " + item[1];
+
+        document.getElementById("letterInfo").classList.add("show");
+
+        speak(currentWord);
+
+    };
+
+    alphabetGrid.appendChild(button);
+
+});
+
+// DICTIONARY DATA
+
+const dictionary = {
+
+fruits: [
+["🍎","Apple","A sweet red fruit"],
+["🍌","Banana","A long yellow fruit"],
+["🥭","Mango","King of fruits"],
+["🍇","Grapes","Small juicy fruits"],
+["🍊","Orange","A citrus fruit"],
+["🍉","Watermelon","A big juicy fruit"],
+["🍓","Strawberry","A sweet red berry"],
+["🍍","Pineapple","A tropical fruit"],
+["🍒","Cherry","A small red fruit"],
+["🍐","Pear","A juicy green fruit"],
+["🥝","Kiwi","A green fruit"],
+["🍋","Lemon","A sour yellow fruit"]
+],
+
+animals: [
+["🦁","Lion","King of the jungle"],
+["🐘","Elephant","A very big animal"],
+["🐯","Tiger","A striped wild animal"],
+["🐶","Dog","A loyal pet animal"],
+["🐱","Cat","A cute pet animal"],
+["🐵","Monkey","Loves to climb trees"],
+["🐰","Rabbit","Has long ears"],
+["🐻","Bear","A strong wild animal"],
+["🦒","Giraffe","Has a long neck"],
+["🐼","Panda","Loves eating bamboo"],
+["🐴","Horse","Can run very fast"],
+["🐄","Cow","Gives us milk"]
+],
+
+birds: [
+["🦜","Parrot","A colourful bird"],
+["🦚","Peacock","Our national bird"],
+["🦉","Owl","Can see well at night"],
+["🕊️","Dove","A symbol of peace"],
+["🐦","Sparrow","A small bird"],
+["🦆","Duck","Likes swimming"],
+["🦅","Eagle","A powerful bird"],
+["🐓","Rooster","Wakes us up with a crow"]
+],
+
+colours: [
+["🔴","Red","Colour of an apple"],
+["🔵","Blue","Colour of the sky"],
+["🟢","Green","Colour of leaves"],
+["🟡","Yellow","Colour of the sun"],
+["🟠","Orange","Bright and beautiful"],
+["🟣","Purple","A royal colour"],
+["⚫","Black","A dark colour"],
+["⚪","White","Colour of snow"],
+["🩷","Pink","A pretty colour"],
+["🟤","Brown","Colour of chocolate"]
+],
+
+shapes: [
+["⚪","Circle","A round shape"],
+["🟦","Square","Four equal sides"],
+["🔺","Triangle","Three sides"],
+["▭","Rectangle","Four sides"],
+["⭐","Star","Shines in the sky"],
+["❤️","Heart","A lovely shape"],
+["🔶","Diamond","A beautiful shape"],
+["🥚","Oval","An egg-like shape"]
+],
+
+numbers: [
+["1️⃣","One","Number one"],
+["2️⃣","Two","Number two"],
+["3️⃣","Three","Number three"],
+["4️⃣","Four","Number four"],
+["5️⃣","Five","Number five"],
+["6️⃣","Six","Number six"],
+["7️⃣","Seven","Number seven"],
+["8️⃣","Eight","Number eight"],
+["9️⃣","Nine","Number nine"],
+["🔟","Ten","Number ten"]
+],
+
+body: [
+["👀","Eyes","We use them to see"],
+["👂","Ears","We use them to hear"],
+["👃","Nose","We use it to smell"],
+["👄","Mouth","We use it to speak"],
+["✋","Hand","We use it to hold things"],
+["🦶","Foot","We use it to walk"],
+["🦵","Leg","Helps us to walk"],
+["💇","Hair","Grows on our head"]
+]
+
+};
+
+// DISPLAY CARDS
+
+function displayCards(category, search = "") {
+
+    const container = document.getElementById("cardsContainer");
+
+    container.innerHTML = "";
+
+    const items = dictionary[category] || [];
+
+    const filtered = items.filter(item =>
+        item[1].toLowerCase().includes(search.toLowerCase())
+    );
+
+    if(filtered.length === 0) {
+
+        container.innerHTML =
+        "<p style='text-align:center;grid-column:1/-1'>No words found! 😊</p>";
+
+        return;
+    }
+
+    filtered.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const emoji = document.createElement("span");
+        emoji.className = "card-emoji";
+        emoji.textContent = item[0];
+
+        const title = document.createElement("h3");
+        title.textContent = item[1];
+
+        const description = document.createElement("p");
+        description.textContent = item[2];
+
+        const button = document.createElement("button");
+        button.className = "sound-btn";
+        button.textContent = "🔊 Listen";
+
+        button.onclick = () => speak(item[1]);
+
+        card.append(emoji, title, description, button);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+// CATEGORY FILTER
+
+function showCategory(category, button) {
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("searchInput").value = "";
+
+    displayCards(category);
+
+    document.getElementById("cardsContainer").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+// SEARCH
+
+function searchItems() {
+
+    const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+    const container = document.getElementById("cardsContainer");
+
+    container.innerHTML = "";
+
+    let found = [];
+
+    Object.values(dictionary).forEach(items => {
+
+        items.forEach(item => {
+
+            if(item[1].toLowerCase().includes(query)) {
+                found.push(item);
+            }
+
+        });
+
+    });
+
+    if(query === "") {
+        displayCards("fruits");
+        return;
+    }
+
+    if(found.length === 0) {
+
+        container.innerHTML =
+        "<p style='text-align:center;grid-column:1/-1'>Oops! Word not found. Try another word! 😊</p>";
+
+        return;
+    }
+
+    found.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const emoji = document.createElement("span");
+        emoji.className = "card-emoji";
+        emoji.textContent = item[0];
+
+        const title = document.createElement("h3");
+        title.textContent = item[1];
+
+        const description = document.createElement("p");
+        description.textContent = item[2];
+
+        const button = document.createElement("button");
+        button.className = "sound-btn";
+        button.textContent = "🔊 Listen";
+
+        button.onclick = () => speak(item[1]);
+
+        card.append(emoji, title, description, button);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+// LIVE SEARCH
+
+document.getElementById("searchInput").addEventListener("input", searchItems);
+
+// SPEECH FUNCTION
+
+function speak(word) {
+
+    if(!("speechSynthesis" in window)) {
+        alert("Sorry! Your browser does not support voice.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(word);
+
+    speech.lang = "en-IN";
+    speech.rate = 0.8;
+    speech.pitch = 1.2;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+// FUN FACTS
+
+const facts = [
+"🐘 Elephants have very big ears!",
+"🦒 Giraffes have long necks!",
+"🍌 Bananas are fruits!",
+"🦁 Lions are called the kings of the jungle!",
+"🦋 Butterflies have beautiful colourful wings!",
+"🐧 Penguins cannot fly but they can swim!",
+"🌈 A rainbow has seven colours!",
+"🐝 Bees make honey!",
+"🐢 Turtles have a hard shell!"
+];
+
+function newFact() {
+
+    const random = Math.floor(Math.random() * facts.length);
+
+    document.getElementById("funFact").textContent = facts[random];
+
+}
+
+// MOBILE MENU
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("show");
+}
+
+// INITIAL DISPLAY
+
+displayCards("fruits");
+
+</script>
+
+</body>
+</html>
